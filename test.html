@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Mapa Grurent</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #fbbf24;
+        }
+        .feature {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            border-left: 4px solid #fbbf24;
+            border-radius: 4px;
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #1a202c;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        code {
+            background: #2d3748;
+            color: #fbbf24;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat {
+            text-align: center;
+            padding: 20px;
+            background: #fbbf24;
+            color: #1a202c;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .stat-number {
+            font-size: 32px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h1>🗺️ Mapa Interactivo Grurent - Implementación Completa</h1>
+        
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">23</span>
+                Ubicaciones
+            </div>
+            <div class="stat">
+                <span class="stat-number">10</span>
+                Ciudades
+            </div>
+            <div class="stat">
+                <span class="stat-number">8</span>
+                Regiones
+            </div>
+        </div>
+
+        <h2>✅ Funcionalidades Implementadas</h2>
+        
+        <div class="feature">
+            <h3>🎯 Clustering Automático</h3>
+            <p>Los puntos cercanos se agrupan automáticamente. Los clusters muestran el número de sedes en la zona.</p>
+            <p><strong>Ejemplo:</strong> En Milano hay 4 sedes que se agrupan en un cluster.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📋 Formulario de Contacto</h3>
+            <p>Al hacer clic en un cluster o marcador, se abre un modal con:</p>
+            <ul>
+                <li><strong>Mensaje destacado:</strong> "Il preventivo sarà inviato a X aziende nella zona"</li>
+                <li>Formulario de contacto completo</li>
+                <li>Detección automática de región y ciudad</li>
+                <li>Contador animado del número de empresas</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>🌍 Detección Automática de Zona</h3>
+            <p>Los campos <code>Regione</code> y <code>Città</code> se rellenan automáticamente según las sedes seleccionadas.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📤 Envío al Webhook</h3>
+            <p>El formulario envía datos a:</p>
+            <code>https://webhook.nimboxtalk.chat/webhook/create-lead2</code>
+            <p style="margin-top: 10px;">Incluye información de:</p>
+            <ul>
+                <li>Datos del usuario (nombre, email, teléfono)</li>
+                <li>Región y ciudad detectadas automáticamente</li>
+                <li>Nombres de todas las sedes interesadas</li>
+                <li>Número total de sedes en la zona</li>
+            </ul>
+        </div>
+
+        <h2>🎮 Cómo Probar</h2>
+        <ol>
+            <li>Haz clic en el botón de abajo para abrir el mapa</li>
+            <li>Haz zoom en una ciudad (ej: Milano, Roma)</li>
+            <li>Verás clusters amarillos con números</li>
+            <li>Haz clic en un cluster</li>
+            <li>Se abrirá el formulario mostrando las sedes de esa zona</li>
+            <li>Los campos de región y ciudad estarán pre-rellenados</li>
+            <li>Completa el formulario y envía</li>
+        </ol>
+
+        <a href="index.html" class="btn">🚀 Abrir Mapa Interactivo</a>
+
+        <h2 style="margin-top: 40px;">📊 Datos de Ejemplo</h2>
+        
+        <div class="feature">
+            <h3>Milano (4 sedes)</h3>
+            <ul>
+                <li>Grurent Milano Centro</li>
+                <li>Grurent Milano Nord</li>
+                <li>Grurent Milano Sud</li>
+                <li>Grurent Sesto San Giovanni</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Roma (3 sedes)</h3>
+            <ul>
+                <li>Grurent Roma Centro</li>
+                <li>Grurent Roma EUR</li>
+                <li>Grurent Roma Tiburtina</li>
+            </ul>
+        </div>
+
+        <h2 style="margin-top: 40px;">🔧 Para Usar tu JSON Online</h2>
+        <p>Edita <code>app.js</code> línea 5:</p>
+        <pre style="background: #2d3748; color: #fbbf24; padding: 15px; border-radius: 6px; overflow-x: auto;">
+const CONFIG = {
+    jsonUrl: 'https://tu-url.com/locations.json',
+    // ... resto de configuración
+};</pre>
+        
+        <p style="margin-top: 20px;"><strong>Requisitos del JSON:</strong></p>
+        <ul>
+            <li>Debe incluir el campo <code>region</code> en cada ubicación</li>
+            <li>Formato igual al archivo <code>locations.json</code> actual</li>
+            <li>El clustering funcionará automáticamente</li>
+        </ul>
+
+        <h2 style="margin-top: 40px;">📖 Documentación</h2>
+        <p>Lee <code>README_CLUSTERING.md</code> para más detalles sobre:</p>
+        <ul>
+            <li>Personalización del clustering</li>
+            <li>Estructura de datos enviados al webhook</li>
+            <li>Solución de problemas</li>
+            <li>Casos de uso</li>
+        </ul>
+    </div>
+</body>
+</html>

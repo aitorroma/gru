@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contattaci - Grurent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #FFA726;
+        }
+
+        input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-container label {
+            margin-bottom: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #FFA726;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #FB8C00;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #FFA726;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        /* Estilo para el autocomplete */
+        .autocomplete-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: -1px;
+        }
+
+        .autocomplete-suggestions.active {
+            display: block;
+        }
+
+        .autocomplete-suggestion {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .autocomplete-suggestion:hover,
+        .autocomplete-suggestion.highlighted {
+            background: #f0f0f0;
+        }
+
+        .autocomplete-suggestion small {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .field-loading {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #FFA726;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        .field-loading.active {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div id="message" class="message"></div>
+
+        <form id="contactForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nome">Nome <span class="required">*</span></label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="regione">Regione</label>
+                    <input type="text" id="regione" name="regione" autocomplete="off" placeholder="Seleziona una regione">
+                    <div id="regioneSuggestions" class="autocomplete-suggestions"></div>
+                    <div id="regioneLoading" class="field-loading"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="citta">Città</label>
+                    <input type="text" id="citta" name="citta" autocomplete="off" placeholder="Prima seleziona la regione" disabled>
+                    <div id="cittaSuggestions" class="autocomplete-suggestions"></div>
+                    <div id="cittaLoading" class="field-loading"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="noleggiare">Noleggiare <span class="required">*</span></label>
+                <select id="noleggiare" name="noleggiare" required>
+                    <option value="">Seleziona un servizio</option>
+                    <option value="GRUPPI ELETTROGENI">GRUPPI ELETTROGENI</option>
+                    <option value="BOX PREFABBRICATI">BOX PREFABBRICATI</option>
+                    <option value="GRU ELETTRICHE">GRU ELETTRICHE</option>
+                    <option value="ESCAVATORI">ESCAVATORI</option>
+                    <option value="PIATTAFORME AEREE">PIATTAFORME AEREE</option>
+                    <option value="AUTOGRU">AUTOGRU</option>
+                    <option value="PERFORATRICI">PERFORATRICI</option>
+                    <option value="FRANTOI MOBILI">FRANTOI MOBILI</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Telefono <span class="required">*</span></label>
+                <input type="tel" id="telefono" name="telefono" required>
+            </div>
+
+            <div class="form-group">
+                <label for="partita_iva">Partita IVA</label>
+                <input type="text" id="partita_iva" name="partita_iva" placeholder="IT12345678901" maxlength="16">
+            </div>
+
+            <div class="form-group">
+                <label for="messaggio">Messaggio <span class="required">*</span></label>
+                <textarea id="messaggio" name="messaggio" required></textarea>
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="privacy" name="privacy" required>
+                <label for="privacy">Consenso per la Privacy <span class="required">*</span></label>
+            </div>
+
+            <button type="submit" id="submitBtn">Invia</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Invio in corso...</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+        const messageDiv = document.getElementById('message');
+
+        // Configuración
+        const WEBHOOK_URL = 'https://webhook.nimboxtalk.chat/webhook/create-lead2';
+        const API_BASE_URL = 'https://axqvoqvbfjpaamphztgd.functions.supabase.co';
+
+        // Regiones italianas
+        const italianRegions = [
+            "Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna",
+            "Friuli-Venezia Giulia", "Lazio", "Liguria", "Lombardia", "Marche",
+            "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
+            "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto"
+        ];
+
+        let comuniCache = {};
+        let selectedRegione = '';
+
+        // === AUTOCOMPLETADO DE REGIONES ===
+        const regioneInput = document.getElementById('regione');
+        const regioneSuggestions = document.getElementById('regioneSuggestions');
+        const cittaInput = document.getElementById('citta');
+        const cittaSuggestions = document.getElementById('cittaSuggestions');
+
+        let regionFocus = -1;
+        let cittaFocus = -1;
+
+        regioneInput.addEventListener('input', function() {
+            const value = this.value.toLowerCase();
+            regioneSuggestions.innerHTML = '';
+            regionFocus = -1;
+
+            if (!value) {
+                regioneSuggestions.classList.remove('active');
+                resetCittaField();
+                return;
+            }
+
+            const filtered = italianRegions.filter(region => 
+                region.toLowerCase().includes(value)
+            );
+
+            if (filtered.length === 0) {
+                regioneSuggestions.classList.remove('active');
+                return;
+            }
+
+            filtered.forEach(region => {
+                const div = document.createElement('div');
+                div.className = 'autocomplete-suggestion';
+                div.textContent = region;
+                div.addEventListener('click', function() {
+                    selectRegione(region);
+                });
+                regioneSuggestions.appendChild(div);
+            });
+
+            regioneSuggestions.classList.add('active');
+        });
+
+        function selectRegione(region) {
+            regioneInput.value = region;
+            selectedRegione = region;
+            regioneSuggestions.classList.remove('active');
+            
+            // Habilitar campo città y cargar comuni
+            cittaInput.disabled = false;
+            cittaInput.placeholder = 'Inizia a digitare...';
+            cittaInput.value = '';
+            
+            loadComuni(region);
+        }
+
+        function resetCittaField() {
+            cittaInput.disabled = true;
+            cittaInput.placeholder = 'Prima seleziona la regione';
+            cittaInput.value = '';
+            selectedRegione = '';
+            cittaSuggestions.classList.remove('active');
+        }
+
+        // === CARGAR COMUNI DE LA API ===
+        async function loadComuni(regione) {
+            // Verificar si ya tenemos los comuni en caché
+            if (comuniCache[regione]) {
+                return;
+            }
+
+            const loadingSpinner = document.getElementById('cittaLoading');
+            loadingSpinner.classList.add('active');
+
+            try {
+                // Normalizar nombre de región para la API (espacios a guiones)
+                const regioneNormalized = regione.replace(/\s+/g, '-');
+                const response = await fetch(`${API_BASE_URL}/comuni/regione/${encodeURIComponent(regioneNormalized)}`);
+                
+                if (!response.ok) {
+                    throw new Error('Errore nel caricamento dei comuni');
+                }
+
+                const data = await response.json();
+                comuniCache[regione] = data.data || data || [];
+                
+                console.log(`Caricati ${comuniCache[regione].length} comuni per ${regione}`);
+            } catch (error) {
+                console.error('Errore caricamento comuni:', error);
+                showMessage('⚠️ Errore nel caricamento delle città. Puoi digitare manualmente.', 'error');
+                comuniCache[regione] = [];
+            } finally {
+                loadingSpinner.classList.remove('active');
+            }
+        }
+
+        // === AUTOCOMPLETADO DE CITTÀ ===
+        cittaInput.addEventListener('input', function() {
+            const value = this.value.toLowerCase();
+            cittaSuggestions.innerHTML = '';
+            cittaFocus = -1;
+
+            if (!value || !selectedRegione) {
+                cittaSuggestions.classList.remove('active');
+                return;
+            }
+
+            const comuni = comuniCache[selectedRegione] || [];
+            const filtered = comuni.filter(comune => 
+                comune.nome.toLowerCase().includes(value)
+            ).slice(0, 10); // Limitar a 10 resultados
+
+            if (filtered.length === 0) {
+                cittaSuggestions.classList.remove('active');
+                return;
+            }
+
+            filtered.forEach(comune => {
+                const div = document.createElement('div');
+                div.className = 'autocomplete-suggestion';
+                div.innerHTML = `${comune.nome} <small>${comune.sigla || ''}</small>`;
+                div.addEventListener('click', function() {
+                    cittaInput.value = comune.nome;
+                    cittaSuggestions.classList.remove('active');
+                });
+                cittaSuggestions.appendChild(div);
+            });
+
+            cittaSuggestions.classList.add('active');
+        });
+
+        // === NAVEGACIÓN CON TECLADO ===
+        regioneInput.addEventListener('keydown', (e) => handleKeyNavigation(e, regioneSuggestions, 'regionFocus'));
+        cittaInput.addEventListener('keydown', (e) => handleKeyNavigation(e, cittaSuggestions, 'cittaFocus'));
+
+        function handleKeyNavigation(e, suggestionsElement, focusVar) {
+            const suggestions = suggestionsElement.querySelectorAll('.autocomplete-suggestion');
+            let currentFocus = focusVar === 'regionFocus' ? regionFocus : cittaFocus;
+            
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                currentFocus++;
+                if (currentFocus >= suggestions.length) currentFocus = 0;
+                setActive(suggestions, currentFocus);
+                if (focusVar === 'regionFocus') regionFocus = currentFocus;
+                else cittaFocus = currentFocus;
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                currentFocus--;
+                if (currentFocus < 0) currentFocus = suggestions.length - 1;
+                setActive(suggestions, currentFocus);
+                if (focusVar === 'regionFocus') regionFocus = currentFocus;
+                else cittaFocus = currentFocus;
+            } else if (e.key === 'Enter' && currentFocus > -1) {
+                e.preventDefault();
+                if (suggestions[currentFocus]) {
+                    suggestions[currentFocus].click();
+                }
+            } else if (e.key === 'Escape') {
+                suggestionsElement.classList.remove('active');
+            }
+        }
+
+        function setActive(suggestions, currentFocus) {
+            suggestions.forEach((s, i) => {
+                s.classList.toggle('highlighted', i === currentFocus);
+            });
+            if (suggestions[currentFocus]) {
+                suggestions[currentFocus].scrollIntoView({ block: 'nearest' });
+            }
+        }
+
+        // Cerrar sugerencias al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            if (e.target !== regioneInput) {
+                regioneSuggestions.classList.remove('active');
+            }
+            if (e.target !== cittaInput) {
+                cittaSuggestions.classList.remove('active');
+            }
+        });
+
+        // === FUNCIONES AUXILIARES ===
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageDiv.className = 'message';
+                }, 5000);
+            }
+        }
+
+        function getCurrentDateTime() {
+            const now = new Date();
+            const months = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 
+                          'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+            
+            const day = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            return {
+                date: `${day} de ${month} de ${year}`,
+                time: `${hours}:${minutes}`
+            };
+        }
+
+        // === ENVÍO DEL FORMULARIO ===
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const privacyCheckbox = document.getElementById('privacy');
+            if (!privacyCheckbox.checked) {
+                showMessage('Per favore, accetta la Privacy Policy', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            loading.classList.add('active');
+            messageDiv.className = 'message';
+
+            const formData = new FormData(form);
+            const dateTime = getCurrentDateTime();
+            
+            const payload = [{
+                "Nome": formData.get('nome'),
+                "Email": formData.get('email'),
+                "Telefono": formData.get('telefono'),
+                "Partita IVA": formData.get('partita_iva') || '',
+                "Messaggio": formData.get('messaggio'),
+                "Regione": formData.get('regione') || '',
+                "Citta": formData.get('citta') || '',
+                "Noleggiare": formData.get('noleggiare') || '',
+                "Date": dateTime.date,
+                "Time": dateTime.time,
+                "Page URL": window.location.href,
+                "User Agent": navigator.userAgent,
+                "Remote IP": "N/A",
+                "form_id": "grurent_contact_form",
+                "form_name": "Formulario Contatto Grurent"
+            }];
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showMessage('✅ Messaggio inviato con successo! Ti contatteremo presto.', 'success');
+                    form.reset();
+                    resetCittaField();
+                    console.log('Lead creato:', data);
+                } else {
+                    const errorMsg = data.message || data.error || 'Errore nell\'invio del modulo';
+                    showMessage(`❌ ${errorMsg}`, 'error');
+                    console.error('Errore:', data);
+                }
+            } catch (error) {
+                showMessage(`❌ Errore di connessione. Riprova più tardi.`, 'error');
+                console.error('Errore:', error);
+            } finally {
+                submitBtn.disabled = false;
+                loading.classList.remove('active');
+            }
+        });
+
+        // === VALIDACIONES ===
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (email && !emailRegex.test(email)) {
+                this.style.borderColor = '#e74c3c';
+                showMessage('⚠️ Inserisci un indirizzo email valido', 'error');
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+
+        document.getElementById('telefono').addEventListener('input', function() {
+            this.value = this.value.replace(/[^0-9+\-\s()]/g, '');
+        });
+
+        document.getElementById('partita_iva').addEventListener('input', function() {
+            // Permitir solo letras mayúsculas y números
+            this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        });
+
+        document.getElementById('partita_iva').addEventListener('blur', function() {
+            const partitaIva = this.value;
+            
+            if (partitaIva && partitaIva.length > 0) {
+                // Validación básica: debe tener 11 dígitos o formato IT + 11 dígitos
+                const isValid = /^[0-9]{11}$/.test(partitaIva) || /^IT[0-9]{11}$/.test(partitaIva);
+                
+                if (!isValid) {
+                    this.style.borderColor = '#e74c3c';
+                    showMessage('⚠️ Partita IVA non valida. Deve contenere 11 cifre (es: 12345678901 o IT12345678901)', 'error');
+                } else {
+                    this.style.borderColor = '#ddd';
+                }
+            } else {
+                this.style.borderColor = '#ddd';
+            }
+        });
+    </script>
+</body>
+</html>

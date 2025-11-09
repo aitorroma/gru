@@ -1,0 +1,852 @@
+[
+  {
+    "id": 1,
+    "name": "Grurent Milano Centro",
+    "address": "Via Roma 123",
+    "city": "Milano",
+    "region": "Lombardia",
+    "lat": 45.4642,
+    "lng": 9.19,
+    "phone": "+39 02 1234567",
+    "email": "milano@grurent.it",
+    "services": [
+      "autogrù",
+      "piattaforme-aeree",
+      "escavatori"
+    ],
+    "provincia": "MI",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "MI",
+      "BG",
+      "BS",
+      "CO",
+      "CR",
+      "LC",
+      "LO",
+      "MN",
+      "MB",
+      "PV",
+      "SO",
+      "VA"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Grurent Milano Nord",
+    "address": "Viale Monza 250",
+    "city": "Milano",
+    "region": "Lombardia",
+    "lat": 45.505,
+    "lng": 9.22,
+    "phone": "+39 02 2345678",
+    "email": "milano.nord@grurent.it",
+    "services": [
+      "sollevatori-telescopici",
+      "pale",
+      "carrelli-elevatori"
+    ],
+    "provincia": "MI",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "MI",
+      "BG",
+      "BS",
+      "CO",
+      "CR",
+      "LC",
+      "LO",
+      "MN",
+      "MB",
+      "PV",
+      "SO",
+      "VA"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Grurent Milano Sud",
+    "address": "Via Ripamonti 89",
+    "city": "Milano",
+    "region": "Lombardia",
+    "lat": 45.435,
+    "lng": 9.17,
+    "phone": "+39 02 3456789",
+    "email": "milano.sud@grurent.it",
+    "services": [
+      "ponteggi",
+      "prefabbricati",
+      "gruppi-elettrogeni"
+    ],
+    "provincia": "MI",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "MI",
+      "BG",
+      "BS",
+      "CO",
+      "CR",
+      "LC",
+      "LO",
+      "MN",
+      "MB",
+      "PV",
+      "SO",
+      "VA"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Grurent Sesto San Giovanni",
+    "address": "Via Italia 45",
+    "city": "Sesto San Giovanni",
+    "region": "Lombardia",
+    "lat": 45.5369,
+    "lng": 9.2286,
+    "phone": "+39 02 4567890",
+    "email": "sesto@grurent.it",
+    "services": [
+      "escavatori",
+      "terne-articolati",
+      "piu-macchinari"
+    ],
+    "provincia": "MI",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "MI",
+      "BG",
+      "BS",
+      "CO",
+      "CR",
+      "LC",
+      "LO",
+      "MN",
+      "MB",
+      "PV",
+      "SO",
+      "VA"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Grurent Roma Centro",
+    "address": "Via Nazionale 456",
+    "city": "Roma",
+    "region": "Lazio",
+    "lat": 41.9028,
+    "lng": 12.4964,
+    "phone": "+39 06 7654321",
+    "email": "roma@grurent.it",
+    "services": [
+      "ponteggi",
+      "prefabbricati",
+      "carrelli-elevatori"
+    ],
+    "provincia": "RM",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "RM",
+      "FR",
+      "LT",
+      "RI",
+      "VT"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Grurent Roma EUR",
+    "address": "Viale Europa 100",
+    "city": "Roma",
+    "region": "Lazio",
+    "lat": 41.835,
+    "lng": 12.47,
+    "phone": "+39 06 8765432",
+    "email": "roma.eur@grurent.it",
+    "services": [
+      "autogrù",
+      "piattaforme-aeree",
+      "escavatori"
+    ],
+    "provincia": "RM",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "RM",
+      "FR",
+      "LT",
+      "RI",
+      "VT"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Grurent Roma Tiburtina",
+    "address": "Via Tiburtina 500",
+    "city": "Roma",
+    "region": "Lazio",
+    "lat": 41.91,
+    "lng": 12.53,
+    "phone": "+39 06 9876543",
+    "email": "roma.tiburtina@grurent.it",
+    "services": [
+      "pale",
+      "gruppi-elettrogeni",
+      "sollevatori-telescopici"
+    ],
+    "provincia": "RM",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "RM",
+      "FR",
+      "LT",
+      "RI",
+      "VT"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Grurent Torino Centro",
+    "address": "Corso Francia 789",
+    "city": "Torino",
+    "region": "Piemonte",
+    "lat": 45.0703,
+    "lng": 7.6869,
+    "phone": "+39 011 9876543",
+    "email": "torino@grurent.it",
+    "services": [
+      "sollevatori-telescopici",
+      "pale",
+      "terne-articolati"
+    ],
+    "provincia": "TO",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "TO",
+      "AL",
+      "AT",
+      "BI",
+      "CN",
+      "NO",
+      "VB",
+      "VC"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Grurent Torino Mirafiori",
+    "address": "Via Onorato Vigliani 100",
+    "city": "Torino",
+    "region": "Piemonte",
+    "lat": 45.02,
+    "lng": 7.64,
+    "phone": "+39 011 1234567",
+    "email": "torino.mirafiori@grurent.it",
+    "services": [
+      "escavatori",
+      "autogrù",
+      "prefabbricati"
+    ],
+    "provincia": "TO",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "TO",
+      "AL",
+      "AT",
+      "BI",
+      "CN",
+      "NO",
+      "VB",
+      "VC"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Grurent Napoli Centro",
+    "address": "Via Toledo 321",
+    "city": "Napoli",
+    "region": "Campania",
+    "lat": 40.8518,
+    "lng": 14.2681,
+    "phone": "+39 081 5551234",
+    "email": "napoli@grurent.it",
+    "services": [
+      "escavatori",
+      "gruppi-elettrogeni",
+      "piu-macchinari"
+    ],
+    "provincia": "NA",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "NA",
+      "AV",
+      "BN",
+      "CE",
+      "SA"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Grurent Napoli Vomero",
+    "address": "Via Scarlatti 50",
+    "city": "Napoli",
+    "region": "Campania",
+    "lat": 40.84,
+    "lng": 14.22,
+    "phone": "+39 081 6661234",
+    "email": "napoli.vomero@grurent.it",
+    "services": [
+      "piattaforme-aeree",
+      "ponteggi",
+      "carrelli-elevatori"
+    ],
+    "provincia": "NA",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "NA",
+      "AV",
+      "BN",
+      "CE",
+      "SA"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Grurent Firenze Centro",
+    "address": "Piazza Duomo 10",
+    "city": "Firenze",
+    "region": "Toscana",
+    "lat": 43.7696,
+    "lng": 11.2558,
+    "phone": "+39 055 2468135",
+    "email": "firenze@grurent.it",
+    "services": [
+      "piattaforme-aeree",
+      "ponteggi",
+      "carrelli-elevatori"
+    ],
+    "provincia": "FI",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "FI",
+      "AR",
+      "GR",
+      "LI",
+      "LU",
+      "MS",
+      "PI",
+      "PO",
+      "PT",
+      "SI"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Grurent Firenze Novoli",
+    "address": "Via di Novoli 30",
+    "city": "Firenze",
+    "region": "Toscana",
+    "lat": 43.785,
+    "lng": 11.22,
+    "phone": "+39 055 3579246",
+    "email": "firenze.novoli@grurent.it",
+    "services": [
+      "escavatori",
+      "pale",
+      "sollevatori-telescopici"
+    ],
+    "provincia": "FI",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "FI",
+      "AR",
+      "GR",
+      "LI",
+      "LU",
+      "MS",
+      "PI",
+      "PO",
+      "PT",
+      "SI"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Grurent Bologna Centro",
+    "address": "Via Indipendenza 50",
+    "city": "Bologna",
+    "region": "Emilia-Romagna",
+    "lat": 44.4949,
+    "lng": 11.3426,
+    "phone": "+39 051 1357924",
+    "email": "bologna@grurent.it",
+    "services": [
+      "autogrù",
+      "escavatori",
+      "prefabbricati"
+    ],
+    "provincia": "BO",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "BO",
+      "FC",
+      "FE",
+      "MO",
+      "PR",
+      "PC",
+      "RA",
+      "RE",
+      "RN"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Grurent Bologna Fiera",
+    "address": "Via della Fiera 20",
+    "city": "Bologna",
+    "region": "Emilia-Romagna",
+    "lat": 44.52,
+    "lng": 11.37,
+    "phone": "+39 051 2468135",
+    "email": "bologna.fiera@grurent.it",
+    "services": [
+      "gruppi-elettrogeni",
+      "terne-articolati",
+      "piu-macchinari"
+    ],
+    "provincia": "BO",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "BO",
+      "FC",
+      "FE",
+      "MO",
+      "PR",
+      "PC",
+      "RA",
+      "RE",
+      "RN"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Grurent Venezia Mestre",
+    "address": "Piazzale Roma 15",
+    "city": "Venezia",
+    "region": "Veneto",
+    "lat": 45.4408,
+    "lng": 12.3155,
+    "phone": "+39 041 8642097",
+    "email": "venezia@grurent.it",
+    "services": [
+      "carrelli-elevatori",
+      "gruppi-elettrogeni",
+      "ponteggi"
+    ],
+    "provincia": "VE",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "VE",
+      "BL",
+      "PD",
+      "RO",
+      "TV",
+      "VI",
+      "VR"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Grurent Venezia Marghera",
+    "address": "Via della Libertà 100",
+    "city": "Venezia",
+    "region": "Veneto",
+    "lat": 45.47,
+    "lng": 12.24,
+    "phone": "+39 041 9753086",
+    "email": "venezia.marghera@grurent.it",
+    "services": [
+      "autogrù",
+      "escavatori",
+      "piattaforme-aeree"
+    ],
+    "provincia": "VE",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "VE",
+      "BL",
+      "PD",
+      "RO",
+      "TV",
+      "VI",
+      "VR"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Grurent Genova Centro",
+    "address": "Via XX Settembre 200",
+    "city": "Genova",
+    "region": "Liguria",
+    "lat": 44.4056,
+    "lng": 8.9463,
+    "phone": "+39 010 7531598",
+    "email": "genova@grurent.it",
+    "services": [
+      "pale",
+      "terne-articolati",
+      "sollevatori-telescopici"
+    ],
+    "provincia": "GE",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "GE",
+      "IM",
+      "SP",
+      "SV"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Grurent Genova Sampierdarena",
+    "address": "Via Cantore 50",
+    "city": "Genova",
+    "region": "Liguria",
+    "lat": 44.42,
+    "lng": 8.9,
+    "phone": "+39 010 8642097",
+    "email": "genova.sampierdarena@grurent.it",
+    "services": [
+      "ponteggi",
+      "prefabbricati",
+      "carrelli-elevatori"
+    ],
+    "provincia": "GE",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "GE",
+      "IM",
+      "SP",
+      "SV"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Grurent Palermo Centro",
+    "address": "Via Maqueda 100",
+    "city": "Palermo",
+    "region": "Sicilia",
+    "lat": 38.1157,
+    "lng": 13.3615,
+    "phone": "+39 091 9517532",
+    "email": "palermo@grurent.it",
+    "services": [
+      "escavatori",
+      "autogrù",
+      "piu-macchinari"
+    ],
+    "provincia": "PA",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "PA",
+      "AG",
+      "CL",
+      "CT",
+      "EN",
+      "ME",
+      "RG",
+      "SR",
+      "TP"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Grurent Palermo Mondello",
+    "address": "Viale Regina Elena 20",
+    "city": "Palermo",
+    "region": "Sicilia",
+    "lat": 38.19,
+    "lng": 13.32,
+    "phone": "+39 091 1234567",
+    "email": "palermo.mondello@grurent.it",
+    "services": [
+      "piattaforme-aeree",
+      "gruppi-elettrogeni",
+      "ponteggi"
+    ],
+    "provincia": "PA",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "PA",
+      "AG",
+      "CL",
+      "CT",
+      "EN",
+      "ME",
+      "RG",
+      "SR",
+      "TP"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Grurent Bari Centro",
+    "address": "Corso Vittorio Emanuele 75",
+    "city": "Bari",
+    "region": "Puglia",
+    "lat": 41.1171,
+    "lng": 16.8719,
+    "phone": "+39 080 3692581",
+    "email": "bari@grurent.it",
+    "services": [
+      "piattaforme-aeree",
+      "prefabbricati",
+      "gruppi-elettrogeni"
+    ],
+    "provincia": "BA",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "BA",
+      "BR",
+      "BT",
+      "FG",
+      "LE",
+      "TA"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Grurent Bari Poggiofranco",
+    "address": "Via Amendola 150",
+    "city": "Bari",
+    "region": "Puglia",
+    "lat": 41.105,
+    "lng": 16.85,
+    "phone": "+39 080 4703692",
+    "email": "bari.poggiofranco@grurent.it",
+    "services": [
+      "escavatori",
+      "pale",
+      "sollevatori-telescopici"
+    ],
+    "provincia": "BA",
+    "website": "",
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "BA",
+      "BR",
+      "BT",
+      "FG",
+      "LE",
+      "TA"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Santoro Srl",
+    "address": "Via Giacomo Brodolini, 15033 Casale Monferrato AL",
+    "city": "Casale Monferrato",
+    "region": "Piemonte",
+    "provincia": "AL",
+    "lat": 45.1333,
+    "lng": 8.45,
+    "phone": "+39 0142 76642",
+    "email": "info@santorogru.com",
+    "website": "http://www.santorogru.com/",
+    "services": [
+      "autogrù"
+    ],
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "AL",
+      "AT",
+      "CN",
+      "GE",
+      "PV",
+      "SV"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "S A S Group S.R.L.",
+    "address": "Via Dell'Agricoltura, 16, 15067 Novi Ligure AL",
+    "city": "Novi Ligure",
+    "region": "Piemonte",
+    "provincia": "AL",
+    "lat": 44.7619,
+    "lng": 8.7853,
+    "phone": "+39 0143 329896",
+    "email": "info@sasautogru.it",
+    "website": "https://www.sasautogru.com/",
+    "services": [
+      "autogrù"
+    ],
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "AL",
+      "AT",
+      "CN",
+      "GE",
+      "PV",
+      "SV"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Rollino Autogru Srl",
+    "address": "Via Grandi, Via Masserenti, 12/14, 15033 Casale Monferrato AL",
+    "city": "Casale Monferrato",
+    "region": "Piemonte",
+    "provincia": "AL",
+    "lat": 45.1333,
+    "lng": 8.45,
+    "phone": "+39 0142 71585",
+    "email": "rollino@rollino.it",
+    "website": "http://www.rollino.it/",
+    "services": [
+      "autogrù"
+    ],
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "AL",
+      "AT",
+      "CN",
+      "GE",
+      "PV",
+      "SV"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Fratelli Zallocco Srl",
+    "address": "SS16, km 325, 60025 Loreto AN",
+    "city": "Loreto",
+    "region": "Marche",
+    "provincia": "AN",
+    "lat": 43.4383,
+    "lng": 13.6094,
+    "phone": "+39 071 979 8161",
+    "email": "info@fratellizallocco.it",
+    "website": "http://www.fratellizallocco.it/",
+    "services": [
+      "autogrù"
+    ],
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "AN",
+      "FM",
+      "MC",
+      "PG",
+      "PU"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Technolift.it",
+    "address": "Via Dante, 49, 60043 Cerreto d'Esi AN",
+    "city": "Cerreto d'Esi",
+    "region": "Marche",
+    "provincia": "AN",
+    "lat": 43.3214,
+    "lng": 12.9881,
+    "phone": "+39 0732 041683",
+    "email": "info@technolift.it",
+    "website": "https://www.technolift.it/",
+    "services": [
+      "autogrù",
+      "piattaforme-aeree"
+    ],
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "AN",
+      "FM",
+      "MC",
+      "PG",
+      "PU"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Grurent Benevento",
+    "address": "Via Napoli 150",
+    "city": "Benevento",
+    "region": "Campania",
+    "provincia": "BN",
+    "lat": 41.1297,
+    "lng": 14.7826,
+    "phone": "+39 0824 123456",
+    "email": "benevento@grurent.it",
+    "website": "",
+    "services": [
+      "autogrù",
+      "piattaforme-aeree",
+      "escavatori"
+    ],
+    "zona_km": 100,
+    "provincias_colindantes": [
+      "BN",
+      "AV",
+      "CE",
+      "NA",
+      "SA",
+      "CB",
+      "FG"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "La Formica Edile",
+    "address": "Via Nazionale, 84025 Eboli SA",
+    "city": "Eboli",
+    "region": "Campania",
+    "provincia": "SA",
+    "lat": 40.6167,
+    "lng": 15.05,
+    "phone": "",
+    "email": "noleggio@laformicaedile.com",
+    "website": "",
+    "services": [
+      "autogrù",
+      "piattaforme-aeree",
+      "sollevatori-telescopici",
+      "escavatori",
+      "pale",
+      "terne-articolati",
+      "ponteggi",
+      "prefabbricati",
+      "gruppi-elettrogeni",
+      "carrelli-elevatori",
+      "piu-macchinari"
+    ],
+    "zona_km": 200,
+    "provincias_colindantes": [
+      "SA",
+      "AV",
+      "BN",
+      "CE",
+      "NA",
+      "PZ",
+      "MT"
+    ]
+  }
+]

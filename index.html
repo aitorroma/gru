@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trova una sede Grurent</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="/logo.png" alt="Grurent Logo" class="logo">
+                <h1>Trova una sede</h1>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cerca città, regione o indirizzo...">
+                    <button id="clearSearchBtn" class="clear-search-btn" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <h3>Quando ti serve</h3>
+                <div class="date-selector">
+                    <input type="date" id="dateInput">
+                    <i class="fas fa-calendar"></i>
+                </div>
+
+                <h3>Cosa ti serve <span style="color: #FFA726;">*</span></h3>
+                
+                <!-- Sollevamento Category -->
+                <div class="category">
+                    <div class="category-header active" data-category="sollevamento">
+                        <i class="fas fa-chevron-down"></i>
+                        <span class="category-title">Sollevamento</span>
+                    </div>
+                    <div class="category-content active">
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="AUTOGRU" data-filter="autogrù" required>
+                            <span class="color-dot" style="background-color: #ff9800;"></span>
+                            <span>Autogrù</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="PIATTAFORME_AEREE" data-filter="piattaforme-aeree" required>
+                            <span class="color-dot" style="background-color: #ffc107;"></span>
+                            <span>Piattaforme aeree</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="SOLLEVATORI_TELESCOPICI" data-filter="sollevatori-telescopici" required>
+                            <span class="color-dot" style="background-color: #ff5722;"></span>
+                            <span>Sollevatori telescopici</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Movimento terra Category -->
+                <div class="category">
+                    <div class="category-header active" data-category="movimento-terra">
+                        <i class="fas fa-chevron-down"></i>
+                        <span class="category-title">Movimento terra</span>
+                    </div>
+                    <div class="category-content active">
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="ESCAVATORI" data-filter="escavatori" required>
+                            <span class="color-dot" style="background-color: #f44336;"></span>
+                            <span>Escavatori</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="PALE" data-filter="pale" required>
+                            <span class="color-dot" style="background-color: #e91e63;"></span>
+                            <span>Pale</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="TERNE_ARTICOLATI" data-filter="terne-articolati" required>
+                            <span class="color-dot" style="background-color: #9c27b0;"></span>
+                            <span>Terne/Articolati</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Cantieri Category -->
+                <div class="category">
+                    <div class="category-header active" data-category="cantieri">
+                        <i class="fas fa-chevron-down"></i>
+                        <span class="category-title">Cantieri</span>
+                    </div>
+                    <div class="category-content active">
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="PONTEGGI" data-filter="ponteggi" required>
+                            <span class="color-dot" style="background-color: #2196f3;"></span>
+                            <span>Ponteggi</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="PREFABBRICATI" data-filter="prefabbricati" required>
+                            <span class="color-dot" style="background-color: #03a9f4;"></span>
+                            <span>Prefabbricati</span>
+                        </label>
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="GRUPPI_ELETTROGENI" data-filter="gruppi-elettrogeni" required>
+                            <span class="color-dot" style="background-color: #00bcd4;"></span>
+                            <span>Gruppi elettrogeni</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Logistica Category -->
+                <div class="category">
+                    <div class="category-header active" data-category="logistica">
+                        <i class="fas fa-chevron-down"></i>
+                        <span class="category-title">Logistica</span>
+                    </div>
+                    <div class="category-content active">
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="CARRELLI_ELEVATORI" data-filter="carrelli-elevatori" required>
+                            <span class="color-dot" style="background-color: #4caf50;"></span>
+                            <span>Carrelli elevatori</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Multipla Category -->
+                <div class="category">
+                    <div class="category-header active" data-category="multipla">
+                        <i class="fas fa-chevron-down"></i>
+                        <span class="category-title">Multipla</span>
+                    </div>
+                    <div class="category-content active">
+                        <label class="filter-item">
+                            <input type="radio" name="servizio" value="PIU_MACCHINARI" data-filter="piu-macchinari" required>
+                            <span class="color-dot" style="background-color: #9c27b0;"></span>
+                            <span>Più macchinari</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map"></div>
+            
+            <!-- Map Controls -->
+            <div class="map-controls">
+                <button class="control-btn" id="userLocationBtn" title="La mia posizione">
+                    <i class="fas fa-location-crosshairs"></i>
+                </button>
+                <button class="control-btn" id="fullscreenBtn" title="Schermo intero">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+
+            <!-- Zoom Controls -->
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomIn">+</button>
+                <button class="zoom-btn" id="zoomOut">-</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Alerta -->
+    <div id="alertModal" class="alert-modal">
+        <div class="alert-modal-content">
+            <div class="alert-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h3 id="alertTitle">Attenzione</h3>
+            <p id="alertMessage">Messaggio di avviso</p>
+            <button id="alertOkBtn" class="alert-btn">Ho capito</button>
+        </div>
+    </div>
+
+    <!-- Modal de Formulario -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contatta Sede</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            
+            <div id="modalMessage" class="message"></div>
+            
+            <div class="modal-body">
+                <div class="locations-info" id="locationsInfo">
+                    <p id="locationsMessage" style="font-size: 15px; margin: 0; color: #a0aec0;">
+                        <i class="fas fa-info-circle" style="color: #FFA726; margin-right: 8px;"></i>
+                        Invieremo la tua richiesta a <span id="locationCount" style="color: #FFA726; font-weight: bold;">0</span> sedi in quest'area
+                    </p>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inizioNoleggio">Inizio Noleggio</label>
+                            <input type="date" id="inizioNoleggio" name="inizioNoleggio">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fineNoleggio">Fine Noleggio</label>
+                            <input type="date" id="fineNoleggio" name="fineNoleggio">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nomeAzienda">Nome Azienda</label>
+                            <input type="text" id="nomeAzienda" name="nomeAzienda">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="piva">P.IVA</label>
+                            <input type="text" id="piva" name="piva">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefono">Telefono *</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messaggio">Messaggio</label>
+                        <textarea id="messaggio" name="messaggio" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group privacy-checkbox">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <span>Acconsento al trattamento dei miei dati personali secondo la <a href="/privacy-policy" target="_blank">Privacy Policy</a> *</span>
+                        </label>
+                    </div>
+
+                    <!-- Hidden fields for region and city -->
+                    <input type="hidden" id="regione" name="regione">
+                    <input type="hidden" id="citta" name="citta">
+
+                    <button type="submit" class="submit-btn">Invia Richiesta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
